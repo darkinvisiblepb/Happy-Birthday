@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy 21st Birthday, My Love!💖</title>
+  <style>
+    /* =====================================================================
+       1. RESET & COHESIVE PINK THEME
+       ===================================================================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, Helvetica, sans-serif;
+      color: #5a152b;
+      min-height: 100vh;
+      /* Centered, clearly visible background photo with soft romantic pink tint */
+      background-color: #ffd6e0;
+      background-image:
+        linear-gradient(rgba(255, 224, 234, 0.32), rgba(255, 182, 204, 0.45)),
+        url('background.jpg');
+      background-size: cover;
+      background-position: center center;
+      background-attachment: fixed;
+      text-align: center;
+      padding: 36px 16px 84px;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* =====================================================================
+       2. CONTINUOUS FLOATING EMOJIS LAYER (Hearts, Kisses & Flowers)
+       ===================================================================== */
+    #ambient-floats {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .ambient-emoji {
+      position: absolute;
+      bottom: -60px;
+      opacity: 0;
+      user-select: none;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 8px rgba(255, 77, 121, 0.28));
+      animation: driftUp linear infinite;
+    }
+
+    @keyframes driftUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.72;
+      }
+      85% {
+        opacity: 0.68;
+      }
+      100% {
+        transform: translateY(-115vh) translateX(var(--sway, 35px)) rotate(var(--spin, 180deg)) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* =====================================================================
+       3. FAIL-SAFE WELCOME PAGE / ENTRANCE OVERLAY
+       ===================================================================== */
+    #entrance-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px 18px;
+      background:
+        radial-gradient(circle at top left, rgba(255, 240, 246, 0.98), rgba(255, 194, 214, 0.97) 55%, rgba(255, 166, 197, 0.98));
+      overflow: hidden;
+      cursor: pointer;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+
+    #entrance-overlay.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .welcome-kicker {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-size: clamp(1.35rem, 3.8vw, 2rem);
+      color: #b80048;
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 12px rgba(255, 255, 255, 0.95);
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.15s forwards;
+      z-index: 2;
+    }
+
+    .boom-candles {
+      font-size: clamp(2.2rem, 5.5vw, 3.4rem);
+      margin-bottom: 12px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.35s forwards, candleFlicker 1.3s ease-in-out infinite alternate;
+      z-index: 2;
+    }
+
+    .boom-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-size: clamp(2.6rem, 7.8vw, 4.9rem);
+      color: #e6005c;
+      text-shadow:
+        0 4px 18px rgba(255, 255, 255, 0.98),
+        0 0 34px rgba(255, 77, 121, 0.6);
+      opacity: 0;
+      transform: scale(0.35);
+      animation: boomPop 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards;
+      z-index: 2;
+      line-height: 1.15;
+    }
+
+    .boom-sub {
+      margin-top: 14px;
+      font-size: clamp(1rem, 2.8vw, 1.2rem);
+      font-weight: 600;
+      color: #7d193a;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 1.05s forwards;
+      z-index: 2;
+      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.95);
+    }
+
+    .enter-btn {
+      margin-top: 28px;
+      background: linear-gradient(45deg, #ff2e63, #ff7aa2, #ff99b8);
+      color: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      padding: 15px 38px;
+      font-size: 1.12rem;
+      font-weight: bold;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(255, 46, 99, 0.48);
+      opacity: 0;
+      animation: fadeUp 0.7s ease 1.35s forwards;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      z-index: 2;
+      text-shadow: 0 1px 3px rgba(122, 0, 38, 0.35);
+    }
+
+    .enter-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 14px 32px rgba(255, 46, 99, 0.58);
+    }
+
+    .welcome-hint {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: #8c2648;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 1.8s forwards;
+      z-index: 2;
+    }
+
+    .boom-particle {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      pointer-events: none;
+      user-select: none;
+      z-index: 100000;
+      animation: explodeOut var(--dur, 1.8s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes explodeOut {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+      }
+      70% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(var(--sc, 1.3)) rotate(var(--rot, 180deg));
+      }
+    }
+
+    @keyframes boomPop {
+      0% { opacity: 0; transform: scale(0.35); }
+      65% { opacity: 1; transform: scale(1.08); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes candleFlicker {
+      from { filter: drop-shadow(0 0 6px rgba(255, 190, 60, 0.72)); }
+      to { filter: drop-shadow(0 0 18px rgba(255, 110, 140, 0.95)); }
+    }
+
+    /* =====================================================================
+       4. FROSTED-GLASS PINK CARDS & READABLE TYPOGRAPHY
+       ===================================================================== */
+    .card {
+      background: linear-gradient(145deg, rgba(255, 240, 246, 0.72), rgba(255, 224, 236, 0.65));
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      padding: 32px 24px;
+      border-radius: 28px;
+      box-shadow: 0 14px 32px rgba(255, 77, 121, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      border: 2px solid rgba(255, 166, 194, 0.92);
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    header h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-size: clamp(2.2rem, 5.2vw, 3.3rem);
+      color: #ff1a55;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.96), 0 0 20px rgba(255, 255, 255, 0.8);
+      line-height: 1.2;
+    }
+
+    .badge-21 {
+      display: inline-block;
+      background: linear-gradient(45deg, #ff3d71, #ff7aa2);
+      color: #ffffff;
+      font-weight: bold;
+      padding: 9px 24px;
+      border-radius: 50px;
+      font-size: 1rem;
+      margin: 10px 0 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 5px 16px rgba(255, 61, 113, 0.42);
+      text-shadow: 0 1px 3px rgba(122, 0, 38, 0.35);
+    }
+
+    .subtitle {
+      font-size: 1.08rem;
+      color: #5c182f;
+      line-height: 1.65;
+      font-weight: 500;
+      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.95);
+      max-width: 660px;
+      margin: 0 auto;
+    }
+
+    h2.section-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-size: clamp(1.7rem, 4vw, 2.15rem);
+      color: #d6004c;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.96);
+    }
+
+    p.body-text {
+      line-height: 1.75;
+      font-size: 1.03rem;
+      color: #4d1225;
+      font-weight: 500;
+      text-shadow: 0 1px 7px rgba(255, 255, 255, 0.92);
+    }
+
+    /* =====================================================================
+       5. 3D LIVELY KISS EMOJI & COUNTER STATION
+       ===================================================================== */
+    .kiss-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .emoji-3d-wrap {
+      perspective: 600px;
+    }
+
+    .kiss-emoji-3d {
+      font-size: 5.4rem;
+      display: inline-block;
+      cursor: pointer;
+      user-select: none;
+      filter: drop-shadow(0 12px 16px rgba(230, 0, 92, 0.42));
+      animation: float3d 2.8s ease-in-out infinite;
+      transition: transform 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .kiss-emoji-3d:active {
+      transform: scale(1.32) rotateY(15deg);
+    }
+
+    @keyframes float3d {
+      0%, 100% { transform: translateY(0px) rotateY(-12deg) rotateX(6deg) scale(1); }
+      50% { transform: translateY(-14px) rotateY(12deg) rotateX(-6deg) scale(1.08); }
+    }
+
+    .counter-pill {
+      background: linear-gradient(135deg, rgba(255, 230, 240, 0.96), rgba(255, 204, 221, 0.96));
+      color: #b30047;
+      border: 2px solid #ff7aa2;
+      padding: 10px 28px;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      box-shadow: 0 4px 14px rgba(255, 77, 121, 0.24);
+    }
+
+    .milestone-toast {
+      min-height: 28px;
+      font-weight: bold;
+      color: #d6004c;
+      font-size: 1.02rem;
+      text-shadow: 0 1px 6px rgba(255, 255, 255, 0.95);
+    }
+
+    .flying-kiss {
+      position: fixed;
+      pointer-events: none;
+      font-size: 2rem;
+      z-index: 9999;
+      animation: flyUp 1.6s ease-out forwards;
+      filter: drop-shadow(0 4px 6px rgba(255, 46, 99, 0.35));
+    }
+
+    @keyframes flyUp {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.8) rotate(0deg); }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% - 180px)) scale(1.5) rotate(var(--rot));
+      }
+    }
+
+    /* =====================================================================
+       6. FLIP-TO-REVEAL LOVE CARDS
+       ===================================================================== */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .flip-card {
+      background: transparent;
+      height: 155px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      box-shadow: 0 6px 18px rgba(255, 77, 121, 0.18);
+    }
+
+    .flip-front {
+      background: linear-gradient(135deg, rgba(255, 224, 236, 0.96), rgba(255, 184, 208, 0.96));
+      border: 2px dashed #ff5c8a;
+      color: #a6003e;
+      font-weight: bold;
+      font-size: 1.08rem;
+      gap: 4px;
+    }
+
+    .flip-front small {
+      font-size: 0.78rem;
+      color: #8c2648;
+      font-weight: 600;
+    }
+
+    .flip-back {
+      background: linear-gradient(145deg, rgba(255, 212, 228, 0.97), rgba(255, 168, 198, 0.96));
+      border: 2px solid #ff3d71;
+      color: #560d25;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      transform: rotateY(180deg);
+      font-weight: 600;
+      text-shadow: 0 1px 4px rgba(255, 235, 242, 0.85);
+      box-shadow: 0 8px 22px rgba(255, 61, 113, 0.28), inset 0 0 14px rgba(255, 255, 255, 0.45);
+    }
+
+    /* =====================================================================
+       7. TILTED POLAROID PHOTO GALLERY
+       ===================================================================== */
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 26px;
+      margin-top: 20px;
+      padding: 8px 4px;
+    }
+
+    .polaroid {
+      position: relative;
+      background: linear-gradient(180deg, #fff7fa, #ffeef4);
+      padding: 12px 12px 20px;
+      border-radius: 12px;
+      border: 2px solid #ffb3c9;
+      box-shadow: 0 10px 26px rgba(255, 77, 121, 0.22);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .polaroid:nth-child(1) { transform: rotate(-2.4deg); }
+    .polaroid:nth-child(2) { transform: rotate(1.8deg); }
+    .polaroid:nth-child(3) { transform: rotate(-1.5deg); }
+
+    .polaroid:hover {
+      transform: rotate(0deg) translateY(-6px) scale(1.03);
+      box-shadow: 0 16px 32px rgba(255, 77, 121, 0.32);
+      z-index: 2;
+    }
+
+    .tape {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: 78px;
+      height: 22px;
+      background: rgba(255, 168, 198, 0.85);
+      border: 1px dashed rgba(214, 0, 76, 0.45);
+      border-radius: 3px;
+      box-shadow: 0 2px 5px rgba(214, 0, 76, 0.12);
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      object-position: center center;
+      border-radius: 8px;
+      background: #ffdbe7;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .polaroid p {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 0.96rem;
+      color: #6e1d36;
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       8. OUR BEST MEMORIES: TIMELINE + 3 PHOTO SLOTS
+       ===================================================================== */
+    .timeline {
+      position: relative;
+      max-width: 700px;
+      margin: 18px auto 0;
+      padding-left: 30px;
+      text-align: left;
+      border-left: 3px dotted #ff4d79;
+    }
+
+    .timeline-item {
+      position: relative;
+      background: linear-gradient(135deg, rgba(255, 240, 246, 0.94), rgba(255, 224, 236, 0.92));
+      padding: 15px 18px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      border: 1.5px solid #ff9ebb;
+      box-shadow: 0 4px 14px rgba(255, 77, 121, 0.14);
+      color: #4d1225;
+      line-height: 1.6;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-item::before {
+      content: '💖';
+      position: absolute;
+      left: -44px;
+      top: 14px;
+      font-size: 1.2rem;
+    }
+
+    .timeline-item strong {
+      color: #d6004c;
+      display: block;
+      margin-bottom: 4px;
+      font-size: 1.05rem;
+    }
+
+    .memories-subheading {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-size: 1.38rem;
+      color: #c20047;
+      margin: 30px 0 6px;
+      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.95);
+    }
+
+    .memory-photos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 16px;
+    }
+
+    .memory-photo-card {
+      background: linear-gradient(180deg, #fff5f9, #ffe3ee);
+      padding: 10px 10px 16px;
+      border-radius: 18px;
+      border: 2px solid #ff99b8;
+      box-shadow: 0 8px 22px rgba(255, 77, 121, 0.2);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .memory-photo-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 14px 28px rgba(255, 77, 121, 0.3);
+    }
+
+    .memory-photo-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      object-position: center center;
+      border-radius: 12px;
+      background: #ffd6e5;
+      display: block;
+      margin-bottom: 10px;
+      border: 1.5px solid #ffc2d4;
+    }
+
+    .memory-photo-card p {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #701a36;
+    }
+
+    /* =====================================================================
+       9. STATIONERY NOTE CARDS
+       ===================================================================== */
+    .stationery {
+      background: repeating-linear-gradient(
+        rgba(255, 218, 232, 0.95),
+        rgba(255, 218, 232, 0.95) 29px,
+        rgba(255, 115, 160, 0.52) 30px
+      );
+      border: 2px dashed #ff4d85;
+      border-radius: 20px;
+      padding: 24px 22px;
+      line-height: 30px;
+      color: #520f26;
+      font-size: 1.03rem;
+      font-weight: 500;
+      text-align: left;
+      text-shadow: 0 1px 4px rgba(255, 235, 242, 0.8);
+      box-shadow: 0 8px 22px rgba(255, 61, 113, 0.2), inset 0 0 18px rgba(255, 153, 188, 0.35);
+    }
+
+    /* =====================================================================
+       10. TWINKLING NEW YEAR WISHES
+       ===================================================================== */
+    .newyear-box {
+      background: linear-gradient(135deg, rgba(255, 236, 244, 0.95), rgba(255, 208, 226, 0.95));
+      border: 2px solid #ff7aa2;
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 6px 18px rgba(255, 77, 121, 0.16);
+    }
+
+    .twinkle {
+      display: inline-block;
+      animation: twinkleAnim 1.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkleAnim {
+      from { opacity: 0.45; transform: scale(0.9) rotate(-8deg); }
+      to { opacity: 1; transform: scale(1.25) rotate(8deg); }
+    }
+
+    /* =====================================================================
+       11. BUTTONS, BIRTHDAY VOUCHER, CONFETTI & FOOTER
+       ===================================================================== */
+    .btn {
+      background: linear-gradient(45deg, #ff3d71, #ff7aa2);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
+      padding: 13px 30px;
+      font-size: 1.05rem;
+      font-weight: bold;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(255, 61, 113, 0.4);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      text-shadow: 0 1px 2px rgba(122, 0, 38, 0.3);
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 24px rgba(255, 61, 113, 0.52);
+    }
+
+    #surprise-note {
+      display: none;
+      margin-top: 22px;
+      background: linear-gradient(135deg, #fff5f9, #ffdbe8);
+      padding: 26px 22px;
+      border-radius: 22px;
+      border: 3px dashed #ff3d71;
+      font-size: 1.05rem;
+      color: #5a152b;
+      animation: fadeIn 0.5s ease;
+      line-height: 1.65;
+      box-shadow: 0 8px 22px rgba(255, 77, 121, 0.2);
+    }
+
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 14px;
+      z-index: 9999;
+      pointer-events: none;
+      border-radius: 2px;
+      animation: confettiFall 2.2s linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-pill {
+      display: inline-block;
+      background: linear-gradient(135deg, rgba(255, 240, 246, 0.92), rgba(255, 214, 230, 0.92));
+      border: 1.5px solid #ff99b8;
+      padding: 10px 28px;
+      border-radius: 50px;
+      font-size: 0.96rem;
+      color: #7a1c3b;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(255, 77, 121, 0.2);
+    }
+
+    .replay-btn {
+      background: linear-gradient(45deg, #ff6b96, #ffa3bf);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+      padding: 9px 22px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(255, 77, 121, 0.3);
+      transition: transform 0.15s ease;
+    }
+
+    .replay-btn:hover {
+      transform: scale(1.06);
+    }
+
+    @media (max-width: 600px) {
+      body {
+        background-attachment: scroll;
+      }
+      .timeline {
+        padding-left: 24px;
+      }
+      .timeline-item::before {
+        left: -38px;
+      }
+      .card {
+        padding: 26px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CONTINUOUS AMBIENT FLOATING EMOJIS (Hearts, Kisses & Flowers) -->
+  <div id="ambient-floats" aria-hidden="true"></div>
+
+  <!-- 1. FAIL-SAFE WELCOME PAGE / ENTRANCE OVERLAY -->
+  <div id="entrance-overlay" onclick="this.style.display='none'">
+    <p class="welcome-kicker">Someone Special Was Born Today...</p>
+    <div class="boom-candles">🕯️🎂💖🕯️</div>
+    <h1 class="boom-title">Happy 21st Birthday! My love Azka 💖</h1>
+    <p class="boom-sub">21 years of spreading love, beauty &amp; magic on earth ✨</p>
+    <button
+      class="enter-btn"
+      type="button"
+      onclick="event.stopPropagation(); document.getElementById('entrance-overlay').style.display='none';">
+      Open Your Surprise ✨
+    </button>
+    <span class="welcome-hint">(tap anywhere or press Esc to enter)</span>
+  </div>
+
+  <div class="container">
+
+    <!-- 2. HERO & 21ST MILESTONE -->
+    <header class="card">
+      <h1>Happy Birthday, My Love! 💖</h1>
+      <div class="badge-21">🔥 Finally 21 Years Spreading Hotness on Earth! 🔥</div>
+      <p class="subtitle">
+        21 years of making this world prettier, brighter, and way more fun to live in.
+        Today is all about celebrating my favorite person!
+      </p>
+    </header>
+
+    <!-- 3. 3D LIVELY KISS EMOJI & COUNTER STATION -->
+    <section class="card">
+      <h2 class="section-title">Tap for Unlimited Kisses 💋</h2>
+      <p class="body-text">Tap the 3D kiss emoji below to collect live kisses from me!</p>
+      <div class="kiss-stage">
+        <div class="emoji-3d-wrap">
+          <span class="kiss-emoji-3d" id="kissBtn" onclick="sendKiss(event)">😘</span>
+        </div>
+        <div class="counter-pill">Kissies Sent: <span id="kissCount">0</span></div>
+        <div class="milestone-toast" id="kissToast">Start tapping for cute surprises!</div>
+        <button class="btn" type="button" onclick="sendKiss(event)">Send a Kiss 💋</button>
+      </div>
+    </section>
+
+    <!-- 4. FLIP-TO-REVEAL REASONS WHY I LOVE YOU -->
+    <section class="card">
+      <h2 class="section-title">Reasons Why I Love You 💕</h2>
+      <p class="body-text">Tap any card to flip it open!</p>
+      <div class="flip-grid">
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">Reason #1 ✨<small>(tap to flip)</small></div>
+            <div class="flip-back">Your smile literally fixes my worst days in one second.</div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">Reason #2 💖<small>(tap to flip)</small></div>
+            <div class="flip-back">How deeply and genuinely you care about me.</div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">Reason #3 🥹<small>(tap to flip)</small></div>
+            <div class="flip-back">Your hugs are still my favorite part in the whole world.</div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">Reason #4 🔥<small>(tap to flip)</small></div>
+            <div class="flip-back">How effortlessly gorgeous and hot you are every single day.</div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">Reason #5 🤭<small>(tap to flip)</small></div>
+            <div class="flip-back">All our silly inside jokes that nobody else will ever understand.</div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">Reason #6 🌹<small>(tap to flip)</small></div>
+            <div class="flip-back">Simply because you are uniquely, wonderfully, perfectly you.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MY FAVORITE PHOTOS (TILTED POLAROID GALLERY) -->
+    <section class="card">
+      <h2 class="section-title">My Favorite Photos of You 📸</h2>
+      <div class="polaroid-grid">
+        <div class="polaroid">
+          <div class="tape"></div>
+          <img src="photo1.jpg" alt="My favorite photo 1 (add photo1.jpg)">
+          <p>Still can't get over how pretty you look here ✨</p>
+        </div>
+        <div class="polaroid">
+          <div class="tape"></div>
+          <img src="photo2.jpg" alt="My favorite photo 2 (add photo2.jpg)">
+          <p>My absolute favorite smile in the universe 💖</p>
+        </div>
+        <div class="polaroid">
+          <div class="tape"></div>
+          <img src="photo3.jpg" alt="My favorite photo 3 (add photo3.jpg)">
+          <p>21 looks dangerously good on you 🔥</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. OUR BEST MEMORIES (DOTTED-LINE TIMELINE + 3 PHOTO SLOTS) -->
+    <section class="card">
+      <h2 class="section-title">Our Best Memories 🌟</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <strong>The Day We Clicked</strong>
+          That first long conversation where hours felt like minutes I knew right then you were special.
+        </div>
+        <div class="timeline-item">
+          <strong>Our Non-Stop Ragebaits</strong>
+          Every random joke, late-night talk, and funny moment we've shared stays rent-free in my head.
+        </div>
+        <div class="timeline-item">
+          <strong>Every Little Moment Together</strong>
+          From quiet talks to silly photos, you turn ordinary days into my favorite memories.
+        </div>
+        <div class="timeline-item">
+          <strong>Today  Your 21st!</strong>
+          A brand new chapter to celebrate and add a hundred more memories together.
+        </div>
+      </div>
+
+      <h3 class="memories-subheading">Snapshot of My Favorite Memories With You 💕</h3>
+      <div class="memory-photos-grid">
+        <div class="memory-photo-card">
+          <img src="memory1.jpg" alt="Memory photo 1 (save as memory1.jpg)">
+          <p>Memory #1  Forever my favorite day 🌸</p>
+        </div>
+        <div class="memory-photo-card">
+          <img src="memory2.jpg" alt="Memory photo 2 (save as memory2.jpg)">
+          <p>Memory #2  Non-stop smiles &amp; laughs 💖</p>
+        </div>
+        <div class="memory-photo-card">
+          <img src="memory3.jpg" alt="Memory photo 3 (save as memory3.jpg)">
+          <p>Memory #3  Here's to many more together 🌹</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. STATIONERY NOTE: HOW MUCH I MISS YOU -->
+    <section class="card">
+      <h2 class="section-title">How Much I Miss You 🥺</h2>
+      <div class="stationery">
+        Even when we're apart for a little while, you're still the first thing on my mind in the morning
+        and the last thought before I sleep. I miss your voice, your hugs, and just having you right next
+        to me counting down until the next time I get to hold you!
+      </div>
+    </section>
+
+    <!-- 8. STATIONERY NOTE: THANK YOU -->
+    <section class="card">
+      <h2 class="section-title">Thank You, Beautiful 💌</h2>
+      <div class="stationery">
+        Thank you for being patient with me, for supporting me, for making me eat until my stomach hurts,
+        and for bringing so much warmth and love into my life. I'm truly lucky to have you by my side.
+      </div>
+    </section>
+
+    <!-- 9. TWINKLING NEW YEAR WISHES -->
+    <section class="card">
+      <h2 class="section-title">
+        <span class="twinkle">✨</span> New Year Wishes for You <span class="twinkle">✨</span>
+      </h2>
+      <div class="newyear-box">
+        <p class="body-text">
+          Since the New Year is right around the corner, I wish for your upcoming year to be filled with
+          good health, big wins, endless peace, and every single dream you've worked so hard for.
+          Let's make next year our best one yet together! 🥂🎆
+        </p>
+      </div>
+    </section>
+
+    <!-- 10. TINY SURPRISE BIRTHDAY VOUCHER -->
+    <section class="card">
+      <h2 class="section-title">One Tiny Surprise 🎁</h2>
+      <p class="body-text" style="margin-bottom: 16px;">Don't leave without opening your birthday gift voucher!</p>
+      <button class="btn" type="button" onclick="openVoucher()">Open Your Tiny Surprise 🎁</button>
+      <div id="surprise-note">
+        <p>
+          <strong>🎟️ Official 21st Birthday Voucher 🎟️</strong><br><br>
+          Good for: <strong>1 Lunch Date of Your Choice + Unlimited Hugs &amp; Kisses!</strong><br>
+          Valid: Whenever you want just screenshot this and send it to me. Happy 21st, Payari Azka ! 💗
+        </p>
+      </div>
+    </section>
+
+    <!-- 11. FOOTER -->
+    <footer>
+      <div class="footer-pill">Made with all my heart just for you ❤️</div>
+      <button class="replay-btn" type="button" onclick="replayWelcome()">Replay Welcome ✨</button>
+    </footer>
+
+  </div>
+
+  <script>
+    // Fail-safe: hide the welcome overlay if any unexpected script error occurs
+    window.addEventListener('error', function () {
+      var overlay = document.getElementById('entrance-overlay');
+      if (overlay) overlay.style.display = 'none';
+    });
+
+    // Escape key dismisses the welcome overlay
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        var overlay = document.getElementById('entrance-overlay');
+        if (overlay) overlay.style.display = 'none';
+      }
+    });
+
+    // Continuous Ambient Floating Emojis (Hearts, Kisses & Flowers)
+    function initAmbientFloats() {
+      var container = document.getElementById('ambient-floats');
+      if (!container) return;
+      var emojis = ['💖', '💕', '😘', '💋', '🌸', '🌹', '🌷', '🌺'];
+      var count = 22;
+
+      for (var i = 0; i < count; i++) {
+        var el = document.createElement('span');
+        el.className = 'ambient-emoji';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = (Math.random() * 96) + 'vw';
+        el.style.fontSize = (18 + Math.random() * 20) + 'px';
+        el.style.animationDuration = (11 + Math.random() * 12) + 's';
+        el.style.animationDelay = (-Math.random() * 18) + 's';
+        el.style.setProperty('--sway', ((Math.random() - 0.5) * 90) + 'px');
+        el.style.setProperty('--spin', ((Math.random() - 0.5) * 240) + 'deg');
+        container.appendChild(el);
+      }
+    }
+
+    // Exploding Entrance Boom (Flowers, Candles, Hearts & Glitters)
+    function launchEntranceBoom() {
+      var items = ['🌸', '🌹', '🌺', '🌷', '🕯️', '✨', '💖', '💕', '⭐', '💐'];
+      var total = 65;
+
+      for (var i = 0; i < total; i++) {
+        var el = document.createElement('span');
+        el.className = 'boom-particle';
+        el.textContent = items[Math.floor(Math.random() * items.length)];
+
+        var angle = Math.random() * Math.PI * 2;
+        var distance = 130 + Math.random() * Math.max(window.innerWidth, window.innerHeight) * 0.55;
+        var tx = Math.cos(angle) * distance;
+        var ty = Math.sin(angle) * distance;
+        var size = 18 + Math.random() * 24;
+        var dur = 1.4 + Math.random() * 1.4;
+
+        el.style.fontSize = size + 'px';
+        el.style.setProperty('--tx', tx + 'px');
+        el.style.setProperty('--ty', ty + 'px');
+        el.style.setProperty('--rot', ((Math.random() - 0.5) * 360) + 'deg');
+        el.style.setProperty('--sc', (0.9 + Math.random() * 0.8).toFixed(2));
+        el.style.setProperty('--dur', dur.toFixed(2) + 's');
+
+        document.body.appendChild(el);
+        (function (node, delay) {
+          setTimeout(function () { node.remove(); }, delay);
+        })(el, dur * 1000 + 120);
+      }
+    }
+
+    // Replay the Welcome Page from the Footer button
+    function replayWelcome() {
+      var overlay = document.getElementById('entrance-overlay');
+      if (!overlay) return;
+      overlay.classList.remove('hide');
+      overlay.style.display = 'flex';
+      launchEntranceBoom();
+      setTimeout(launchEntranceBoom, 600);
+    }
+
+    // Initialize floating emojis & entrance boom on page load
+    window.addEventListener('load', function () {
+      try {
+        initAmbientFloats();
+        launchEntranceBoom();
+        setTimeout(launchEntranceBoom, 650);
+      } catch (err) {
+        var overlay = document.getElementById('entrance-overlay');
+        if (overlay) overlay.style.display = 'none';
+      }
+    });
+
+    // 3D Kiss Counter & Milestone Toasts
+    var kisses = 0;
+    var milestones = {
+      5: '5 kisses! Warming up already 😘',
+      10: '10 kisses! You owe me a real hug next 💖',
+      21: '21 KISSES for 21 gorgeous years! 🔥🎂',
+      30: '30 kisses! Okay now you are officially spoiled 💕',
+      50: '50 kisses! Unlimited love unlocked forever! 💍'
+    };
+
+    function sendKiss(event) {
+      kisses++;
+      document.getElementById('kissCount').textContent = kisses;
+      if (milestones[kisses]) {
+        document.getElementById('kissToast').textContent = milestones[kisses];
+      }
+
+      var x = event && event.clientX ? event.clientX : window.innerWidth / 2;
+      var y = event && event.clientY ? event.clientY : window.innerHeight / 2;
+
+      var emojis = ['😘', '💋', '💖', '💕'];
+      for (var i = 0; i < 4; i++) {
+        var el = document.createElement('span');
+        el.className = 'flying-kiss';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        el.style.setProperty('--dx', ((Math.random() - 0.5) * 190) + 'px');
+        el.style.setProperty('--rot', ((Math.random() - 0.5) * 60) + 'deg');
+        document.body.appendChild(el);
+        (function (node) {
+          setTimeout(function () { node.remove(); }, 1600);
+        })(el);
+      }
+    }
+
+    // Surprise Voucher + Pink/Gold Confetti Burst
+    function openVoucher() {
+      var note = document.getElementById('surprise-note');
+      var isHidden = note.style.display !== 'block';
+      note.style.display = isHidden ? 'block' : 'none';
+      if (isHidden) {
+        launchConfetti();
+        note.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function launchConfetti() {
+      var colors = ['#ff2e63', '#ff7aa2', '#ffc2d4', '#ffd166', '#ff99b8', '#ffffff'];
+      for (var i = 0; i < 60; i++) {
+        var c = document.createElement('div');
+        c.className = 'confetti-piece';
+        c.style.left = (Math.random() * 100) + 'vw';
+        c.style.top = '-10px';
+        c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        c.style.animationDuration = (1.6 + Math.random() * 1.4) + 's';
+        document.body.appendChild(c);
+        (function (node) {
+          setTimeout(function () { node.remove(); }, 3100);
+        })(c);
+      }
+    }
+  </script>
+
+</body>
+</html>
